@@ -114,27 +114,24 @@
 
 /* LED
  *
- * The Nucleo-144 board has numerous LEDs but only three, LD1 a Green LED,
- * LD2 a Blue LED and LD3 a Red LED, that can be controlled by software. The
- * following definitions assume the default Solder Bridges are installed.
+ * This board variant uses a single software controllable status LED on PC13.
+ * If the LED polarity on the hardware is inverted, flip
+ * GPIO_LED1_ACTIVE_LOW below.
  */
 
-#define GPIO_LD1       (GPIO_OUTPUT | GPIO_PUSHPULL | GPIO_SPEED_50MHz | \
-                        GPIO_OUTPUT_CLEAR | GPIO_PORTB | GPIO_PIN0)
-#define GPIO_LD2       (GPIO_OUTPUT | GPIO_PUSHPULL | GPIO_SPEED_50MHz | \
-                        GPIO_OUTPUT_CLEAR | GPIO_PORTB | GPIO_PIN7)
-#define GPIO_LD3       (GPIO_OUTPUT | GPIO_PUSHPULL | GPIO_SPEED_50MHz | \
-                        GPIO_OUTPUT_CLEAR | GPIO_PORTB | GPIO_PIN14)
+#define GPIO_LED1      (GPIO_OUTPUT | GPIO_PUSHPULL | GPIO_SPEED_50MHz | \
+                        GPIO_OUTPUT_CLEAR | GPIO_PORTC | GPIO_PIN13)
+#define GPIO_LED1_ACTIVE_LOW 1
 
-#define GPIO_LED_GREEN GPIO_LD1
-#define GPIO_LED_BLUE  GPIO_LD2
-#define GPIO_LED_RED   GPIO_LD3
+#define GPIO_LED_GREEN GPIO_LED1
+#define GPIO_LED_BLUE  GPIO_LED1
+#define GPIO_LED_RED   GPIO_LED1
 
 #define LED_DRIVER_PATH "/dev/userleds"
 
 /* BUTTONS
  *
- * The Blue pushbutton B1, labeled "User", is connected to GPIO PC13.
+ * The Blue pushbutton B1, labeled "User", is connected to GPIO PC14.
  * A high value will be sensed when the button is depressed.
  * Note:
  *    1) That the EXTI is included in the definition to enable an interrupt
@@ -143,11 +140,11 @@
  *       installed.
  */
 
-#define GPIO_BTN_USER  (GPIO_INPUT | GPIO_FLOAT | GPIO_EXTI | GPIO_PORTC | GPIO_PIN13)
+#define GPIO_BTN_USER  (GPIO_INPUT | GPIO_FLOAT | GPIO_EXTI | GPIO_PORTC | GPIO_PIN14)
 
 /* USB OTG FS
  *
- * PA9  OTG_FS_VBUS VBUS sensing (also connected to the green LED)
+ * PA9  OTG_FS_VBUS VBUS sensing
  * PG6  OTG_FS_PowerSwitchOn
  * PG7  OTG_FS_Overcurrent
  */

@@ -43,26 +43,17 @@
  * Private Data
  ****************************************************************************/
 
-/* Indexed by BOARD_LED_<color> */
-
-static const uint32_t g_ledmap[BOARD_NLEDS] =
-{
-  GPIO_LED_GREEN,
-  GPIO_LED_BLUE,
-  GPIO_LED_RED,
-};
-
-static bool g_initialized;
-
 /****************************************************************************
  * Private Functions
  ****************************************************************************/
 
-static void phy_set_led(int led, bool state)
+static void phy_set_led(bool state)
 {
-  /* Active High */
-
-  stm32_gpiowrite(g_ledmap[led], state);
+#if GPIO_LED1_ACTIVE_LOW
+  stm32_gpiowrite(GPIO_LED1, !state);
+#else
+  stm32_gpiowrite(GPIO_LED1, state);
+#endif
 }
 
 /****************************************************************************
@@ -75,14 +66,8 @@ static void phy_set_led(int led, bool state)
 
 void board_autoled_initialize(void)
 {
-  int i;
-
-  /* Configure the LD1 GPIO for output. Initial state is OFF */
-
-  for (i = 0; i < nitems(g_ledmap); i++)
-    {
-      stm32_configgpio(g_ledmap[i]);
-    }
+  stm32_configgpio(GPIO_LED1);
+  phy_set_led(false);
 }
 
 /****************************************************************************
@@ -93,44 +78,14 @@ void board_autoled_on(int led)
 {
   switch (led)
     {
+    case LED_STACKCREATED:
+    case LED_ASSERTION:
+    case LED_PANIC:
+      phy_set_led(true);
+      break;
+
     default:
       break;
-
-    case LED_HEAPALLOCATE:
-      phy_set_led(BOARD_LED_BLUE, true);
-      break;
-
-    case LED_IRQSENABLED:
-      phy_set_led(BOARD_LED_BLUE, false);
-      phy_set_led(BOARD_LED_GREEN, true);
-      break;
-
-    case LED_STACKCREATED:
-      phy_set_led(BOARD_LED_GREEN, true);
-      phy_set_led(BOARD_LED_BLUE, true);
-      g_initialized = true;
-      break;
-
-    case LED_INIRQ:
-      phy_set_led(BOARD_LED_BLUE, true);
-      break;
-
-    case LED_SIGNAL:
-      phy_set_led(BOARD_LED_GREEN, true);
-      break;
-
-    case LED_ASSERTION:
-      phy_set_led(BOARD_LED_RED, true);
-      phy_set_led(BOARD_LED_BLUE, true);
-      break;
-
-    case LED_PANIC:
-      phy_set_led(BOARD_LED_RED, true);
-      break;
-
-    case LED_IDLE : /* IDLE */
-      phy_set_led(BOARD_LED_RED, true);
-    break;
     }
 }
 
@@ -142,29 +97,12 @@ void board_autoled_off(int led)
 {
   switch (led)
     {
+    case LED_PANIC:
+      phy_set_led(false);
+      break;
+
     default:
       break;
-
-    case LED_SIGNAL:
-      phy_set_led(BOARD_LED_GREEN, false);
-      break;
-
-    case LED_INIRQ:
-      phy_set_led(BOARD_LED_BLUE, false);
-      break;
-
-    case LED_ASSERTION:
-      phy_set_led(BOARD_LED_RED, false);
-      phy_set_led(BOARD_LED_BLUE, false);
-      break;
-
-    case LED_PANIC:
-      phy_set_led(BOARD_LED_RED, false);
-      break;
-
-    case LED_IDLE : /* IDLE */
-      phy_set_led(BOARD_LED_RED, false);
-    break;
     }
 }
 

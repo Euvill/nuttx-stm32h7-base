@@ -304,50 +304,46 @@
 /* LED index values for use with board_userled() */
 
 #define BOARD_LED1        0
-#define BOARD_LED2        1
-#define BOARD_LED3        2
-#define BOARD_NLEDS       3
+#define BOARD_NLEDS       1
 
 #define BOARD_LED_GREEN   BOARD_LED1
-#define BOARD_LED_BLUE    BOARD_LED2
-#define BOARD_LED_RED     BOARD_LED3
+#define BOARD_LED_BLUE    BOARD_LED1
+#define BOARD_LED_RED     BOARD_LED1
 
 /* LED bits for use with board_userled_all() */
 
 #define BOARD_LED1_BIT    (1 << BOARD_LED1)
-#define BOARD_LED2_BIT    (1 << BOARD_LED2)
-#define BOARD_LED3_BIT    (1 << BOARD_LED3)
+#define BOARD_LED2_BIT    BOARD_LED1_BIT
+#define BOARD_LED3_BIT    BOARD_LED1_BIT
 
 /* If CONFIG_ARCH_LEDS is defined, the usage by the board port is defined in
  * include/board.h and src/stm32_leds.c.
  * The LEDs are used to encode OS-related events as follows:
  *
  *
- *   SYMBOL                     Meaning                      LED state
- *                                                        Red   Green Blue
- *   ----------------------  --------------------------  ------ ------ ---
+ *   SYMBOL                     Meaning                      LED
+ *   ----------------------  --------------------------  --------
  */
 
-#define LED_STARTED        0 /* NuttX has been started   OFF    OFF   OFF  */
-#define LED_HEAPALLOCATE   1 /* Heap has been allocated  OFF    OFF   ON   */
-#define LED_IRQSENABLED    2 /* Interrupts enabled       OFF    ON    OFF  */
-#define LED_STACKCREATED   3 /* Idle stack created       OFF    ON    ON   */
-#define LED_INIRQ          4 /* In an interrupt          N/C    N/C   GLOW */
-#define LED_SIGNAL         5 /* In a signal handler      N/C    GLOW  N/C  */
-#define LED_ASSERTION      6 /* An assertion failed      GLOW   N/C   GLOW */
-#define LED_PANIC          7 /* The system has crashed   Blink  OFF   N/C  */
-#define LED_IDLE           8 /* MCU is is sleep mode     ON     OFF   OFF  */
+#define LED_STARTED        0 /* NuttX has been started   OFF      */
+#define LED_HEAPALLOCATE   1 /* Heap has been allocated  OFF      */
+#define LED_IRQSENABLED    2 /* Interrupts enabled       OFF      */
+#define LED_STACKCREATED   3 /* Idle stack created       ON       */
+#define LED_INIRQ          4 /* In an interrupt          N/C      */
+#define LED_SIGNAL         5 /* In a signal handler      N/C      */
+#define LED_ASSERTION      6 /* An assertion failed      ON       */
+#define LED_PANIC          7 /* The system has crashed   BLINK    */
+#define LED_IDLE           8 /* MCU is is sleep mode     N/C      */
 
-/* Thus if the Green LED is statically on, NuttX has successfully booted and
- * is, apparently, running normally.  If the Red LED is flashing at
- * approximately 2Hz, then a fatal error has been detected and the system
- * has halted.
+/* Thus if the LED is statically on, NuttX has successfully booted and is,
+ * apparently, running normally. If the LED is flashing at approximately 2Hz,
+ * then a fatal error has been detected and the system has halted.
  */
 
 /* Button definitions *******************************************************/
 
-/* The NUCLEO board supports one button:  Pushbutton B1, labeled "User", is
- * connected to GPIO PI11.
+/* This board variant supports one button: Pushbutton B1, labeled "User", is
+ * connected to GPIO PC14.
  * A high value will be sensed when the button is depressed.
  */
 
@@ -381,6 +377,14 @@
 
 #define DMAMAP_USART3_RX DMAMAP_DMA12_USART3RX_0
 #define DMAMAP_USART3_TX DMAMAP_DMA12_USART3TX_1
+
+/* USART1 (myboard Virtual Console) */
+
+#define GPIO_USART1_RX    (GPIO_USART1_RX_2 | GPIO_SPEED_100MHz) /* PA10 */
+#define GPIO_USART1_TX    (GPIO_USART1_TX_2 | GPIO_SPEED_100MHz) /* PA9 */
+
+#define DMAMAP_USART1_RX DMAMAP_DMA12_USART1RX_0
+#define DMAMAP_USART1_TX DMAMAP_DMA12_USART1TX_1
 
 /* USART6 (Arduino Serial Shield) */
 

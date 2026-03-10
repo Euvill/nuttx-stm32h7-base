@@ -43,16 +43,14 @@
  * Private Data
  ****************************************************************************/
 
-/* This array maps an LED number to GPIO pin configuration and is indexed by
- * BOARD_LED_<color>
- */
-
-static const uint32_t g_ledcfg[BOARD_NLEDS] =
+static void phy_set_led(bool state)
 {
-  GPIO_LED_GREEN,
-  GPIO_LED_BLUE,
-  GPIO_LED_RED,
-};
+#if GPIO_LED1_ACTIVE_LOW
+  stm32_gpiowrite(GPIO_LED1, !state);
+#else
+  stm32_gpiowrite(GPIO_LED1, state);
+#endif
+}
 
 /****************************************************************************
  * Public Functions
@@ -71,14 +69,8 @@ static const uint32_t g_ledcfg[BOARD_NLEDS] =
 
 uint32_t board_userled_initialize(void)
 {
-  int i;
-
-  /* Configure LED1-3 GPIOs for output */
-
-  for (i = 0; i < nitems(g_ledcfg); i++)
-    {
-      stm32_configgpio(g_ledcfg[i]);
-    }
+  stm32_configgpio(GPIO_LED1);
+  phy_set_led(false);
 
   return BOARD_NLEDS;
 }
@@ -95,9 +87,9 @@ uint32_t board_userled_initialize(void)
 
 void board_userled(int led, bool ledon)
 {
-  if ((unsigned)led < nitems(g_ledcfg))
+  if ((unsigned)led < BOARD_NLEDS)
     {
-      stm32_gpiowrite(g_ledcfg[led], ledon);
+      phy_set_led(ledon);
     }
 }
 
@@ -114,14 +106,7 @@ void board_userled(int led, bool ledon)
 
 void board_userled_all(uint32_t ledset)
 {
-  int i;
-
-  /* Configure LED1-3 GPIOs for output */
-
-  for (i = 0; i < nitems(g_ledcfg); i++)
-    {
-      stm32_gpiowrite(g_ledcfg[i], (ledset & (1 << i)) != 0);
-    }
+  phy_set_led((ledset & BOARD_LED1_BIT) != 0);
 }
 
 #endif /* !CONFIG_ARCH_LEDS */
